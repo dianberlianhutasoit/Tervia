@@ -1,23 +1,21 @@
-/* Tervia shared theme (light base, premium, demo-ready).
-   Palette: #061826 Midnight Abyss · #1C4E75 Atlantic Steel · #2FA0C6 Tidepool Teal
-   #BDE5FF Glacier Mist · white. Loaded AFTER page CSS so these rules win. */
+/* Tervia shared theme; loaded after page styles so shared presentation wins. */
 :root {
-  --ug-abyss: #061826;
-  --ug-steel: #1c4e75;
-  --ug-teal: #2fa0c6;
-  --ug-surf: #58c9f3;
-  --ug-ice: #bde5ff;
-  --ug-page: #eef5fa;
+  --ug-abyss: #051f20;
+  --ug-steel: #235347;
+  --ug-teal: #8eb69b;
+  --ug-surf: #8eb69b;
+  --ug-ice: #daf1de;
+  --ug-page: #f6faf6;
   --ug-card: #ffffff;
-  --ug-ink: #0b2836;
-  --ug-body: #2a4453;
-  --ug-muted: #54707f;
-  --ug-line: #d8e8f2;
-  --ug-tint: #eaf5fb;
-  --ug-radius: 16px;
-  --ug-radius-sm: 12px;
-  --ug-glow: 0 0 0 1px #2fa0c644, 0 4px 14px #1c4e7512;
-  --ug-shadow: 0 8px 24px #1c4e7510;
+  --ug-ink: #051f20;
+  --ug-body: #163832;
+  --ug-muted: #54736a;
+  --ug-line: #d7e5d9;
+  --ug-tint: #daf1de;
+  --ug-radius: 12px;
+  --ug-radius-sm: 9px;
+  --ug-glow: 0 0 0 1px #8eb69b66, 0 4px 14px #051f2010;
+  --ug-shadow: 0 5px 18px #051f200a;
 }
 
 /* ---------- page shells: light base ---------- */

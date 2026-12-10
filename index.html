@@ -1,19 +1,177 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <link rel="icon" type="image/png" href="assets/img/tervia-logo-transparent.png" />
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0; url=pages/login/index.html" />
-    <title>Tervia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#051F20">
+    <meta name="description" content="Tervia membantu menata sesi ujian, memantau perangkat, dan meninjau indikasi secara terarah.">
+    <link rel="icon" type="image/svg+xml" href="assets/img/tervia-mascot.svg?v=2">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/tervia-refresh.css">
+    <link rel="stylesheet" href="assets/css/landing.css?v=9">
+    <title>Tervia | Pengawasan ujian yang lebih tertata</title>
   </head>
-  <body>
-    <p>
-      Membuka Tervia...
-      <a href="pages/login/index.html">Lanjut ke halaman login</a>.
-    </p>
-    <script>
-      location.replace("pages/login/index.html");
-    </script>
+  <body class="landing-page">
+    <header class="landing-header">
+      <a class="landing-brand" href="#home" aria-label="Tervia, ke beranda">
+        <img src="assets/img/tervia-mascot.svg?v=2" alt="" width="46" height="50">
+        <span>Tervia</span>
+      </a>
+      <button class="landing-menu-toggle" type="button" aria-expanded="false" aria-controls="landing-nav" aria-label="Buka navigasi">
+        <span></span><span></span>
+      </button>
+      <nav class="landing-nav" id="landing-nav" aria-label="Navigasi utama">
+        <a href="#about">Tentang</a>
+        <a href="#features">Fitur</a>
+        <a href="#how-it-works">Cara kerja</a>
+        <a class="landing-login" href="pages/login/index.html">Masuk</a>
+        <a class="button button-dark landing-nav-cta" href="pages/login/index.html">Mulai</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="landing-hero" id="home">
+        <div class="hero-copy">
+          <h1>Pengawasan ujian,<br><em>lebih tertata.</em></h1>
+          <p class="hero-description">Atur sesi ujian dan pahami konteks pemantauan dalam satu alur. Pengawas tetap meninjau informasi dan menentukan tindak lanjut.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="pages/login/index.html">Masuk ke Tervia</a>
+            <a class="button button-secondary" href="#how-it-works">Lihat cara kerja</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-mascot-stage">
+            <img class="tervia-mascot hero-mascot" src="assets/img/tervia-mascot.svg?v=2" alt="Maskot Tervia">
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-intro section-wrap" id="about">
+        <div class="section-label">Tentang Tervia</div>
+        <div class="intro-content">
+          <h2>Fokus pada proses.<br><span>Bukan mengambil alih keputusan.</span></h2>
+          <div class="intro-copy">
+            <p>Tervia bukan penyedia soal atau platform pengerjaan ujian. Admin mengelola sesi dan tautan ujian, peserta mengerjakan ujian di platform institusinya, sementara Tervia membantu menjaga konteks monitoring tetap tersusun.</p>
+            <p>Aktivitas yang perlu diperhatikan menjadi bahan tinjauan. Pengawas tetap memeriksa informasi dan menentukan tindak lanjut.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-features section-wrap" id="features">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">Yang bisa dilakukan</div>
+            <h2>Informasi penting,<br>di tempat yang tepat.</h2>
+          </div>
+          <p>Alur yang tersedia dirancang untuk membantu setiap peran menjalankan bagiannya dengan jelas.</p>
+        </div>
+
+        <div class="feature-ledger">
+          <article class="feature-row feature-row-admin">
+            <div class="feature-copy">
+              <p class="feature-role">Untuk admin</p>
+              <h3>Atur jadwal dan penugasan.</h3>
+              <p>Kelola ujian, sesi, peserta, pengawas, dan penempatan pengawas dalam satu alur administrasi.</p>
+              <a href="pages/login/index.html" class="feature-link">Lihat portal admin</a>
+            </div>
+            <div class="feature-visual feature-visual-schedule" aria-hidden="true">
+              <div class="schedule-sheet">
+                <div class="sheet-heading"><span></span><span></span><span></span></div>
+                <div class="sheet-title"></div>
+                <div class="sheet-line sheet-line-wide"></div>
+                <div class="sheet-line"></div>
+                <div class="sheet-divider"></div>
+                <div class="sheet-assignment"><i></i><span></span><b></b></div>
+                <div class="sheet-assignment"><i></i><span></span><b></b></div>
+              </div>
+              <span class="visual-caption">SESI, PESERTA, PENGAWAS</span>
+            </div>
+          </article>
+
+          <article class="feature-row feature-row-monitor">
+            <div class="feature-copy">
+              <p class="feature-role">Untuk pengawas</p>
+              <h3>Pantau kesiapan dan jalannya sesi.</h3>
+              <p>Lihat status perangkat, aktivitas monitoring, dan informasi peserta pada sesi yang ditugaskan.</p>
+              <a href="pages/login/index.html" class="feature-link">Lihat ruang pengawasan</a>
+            </div>
+            <div class="feature-visual feature-visual-monitor" aria-hidden="true">
+              <div class="monitor-window">
+                <div class="monitor-window-head"><span>STATUS MONITORING</span><i></i></div>
+                <div class="monitor-status"><span>Kamera</span><b><i></i> Perangkat</b></div>
+                <div class="monitor-status"><span>Mikrofon</span><b><i></i> Perangkat</b></div>
+                <div class="monitor-status"><span>Koneksi</span><b><i></i> Terhubung</b></div>
+                <div class="monitor-timeline"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <span class="visual-caption">STATUS &amp; AKTIVITAS SESI</span>
+            </div>
+          </article>
+
+          <article class="feature-row feature-row-review">
+            <div class="feature-copy">
+              <p class="feature-role">Tinjauan manusia</p>
+              <h3>Indikasi adalah awal peninjauan.</h3>
+              <p>Event monitoring disusun menjadi lini masa untuk membantu pengawas memeriksa konteks sebelum mengambil keputusan.</p>
+              <a href="pages/login/index.html" class="feature-link">Pelajari alur tinjauan</a>
+            </div>
+            <div class="feature-visual feature-visual-review" aria-hidden="true">
+              <div class="review-card">
+                <div class="review-card-heading"><span>LINI MASA AKTIVITAS</span><b>Perlu ditinjau</b></div>
+                <div class="review-event"><i></i><span><b>Aktivitas monitoring</b><small>Dicatat untuk ditinjau</small></span></div>
+                <div class="review-event"><i></i><span><b>Status perangkat</b><small>Informasi sesi tersimpan</small></span></div>
+                <div class="review-human"><span class="human-initial">P</span><span><b>Keputusan oleh pengawas</b><small>Peninjauan tetap dilakukan manusia</small></span></div>
+              </div>
+              <span class="visual-caption">KONTEKS SEBELUM KEPUTUSAN</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="landing-steps section-wrap" id="how-it-works">
+        <div class="section-label">Cara kerja</div>
+        <div class="steps-heading">
+          <h2>Tiga peran.<br>Satu alur yang jelas.</h2>
+          <p>Ujian tetap berlangsung di platform eksternal yang digunakan institusi.</p>
+        </div>
+        <ol class="steps-list">
+          <li><div><h3>Admin menyiapkan sesi</h3><p>Atur jadwal, data peserta, tautan ujian eksternal, dan penugasan pengawas.</p></div></li>
+          <li><div><h3>Peserta memeriksa perangkat</h3><p>Peserta mengonfirmasi identitas, memeriksa perangkat, lalu membuka platform ujian.</p></div></li>
+          <li><div><h3>Pengawas memantau dan meninjau</h3><p>Pengawas memantau sesi yang ditugaskan dan memutuskan tindak lanjut berdasarkan tinjauan.</p></div></li>
+        </ol>
+      </section>
+      <section class="landing-cta">
+        <div class="cta-copy">
+          <p class="section-label">Mulai dari sini</p>
+          <h2>Siap menjalankan sesi<br>ujian dengan lebih terarah?</h2>
+          <p>Masuk ke Tervia untuk melanjutkan sesuai peran dan akses yang tersedia.</p>
+          <a class="button button-light" href="pages/login/index.html">Masuk ke Tervia</a>
+        </div>
+        <div class="cta-mascot-wrap" aria-hidden="true">
+          <img class="tervia-mascot cta-mascot" src="assets/img/tervia-mascot.svg?v=2" alt="">
+          <span class="cta-caption">Yuk, mulai bareng Tervia!</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="footer-main">
+        <a class="landing-brand footer-brand" href="#home">
+          <img src="assets/img/tervia-mascot.svg?v=2" alt="" width="38" height="42">
+          <span>Tervia</span>
+        </a>
+        <p class="footer-tagline">Ujian Terarah, Celah Terjaga</p>
+        <nav class="footer-links" aria-label="Navigasi footer">
+          <a href="#about">Tentang</a>
+          <a href="#features">Fitur</a>
+          <a href="#how-it-works">Cara kerja</a>
+          <a href="pages/login/index.html">Masuk</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Tervia</p>
+      </div>
+    </footer>
+    <script src="assets/js/landing.js"></script>
   </body>
 </html>

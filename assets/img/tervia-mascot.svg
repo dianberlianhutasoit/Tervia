@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Maskot Tervia">
+  <defs>
+    <linearGradient id="body" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#DAF1DE"/>
+      <stop offset=".62" stop-color="#A9CDB2"/>
+      <stop offset="1" stop-color="#8EB69B"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DAF1DE"/>
+      <stop offset="1" stop-color="#8EB69B"/>
+    </linearGradient>
+    <linearGradient id="petal-deep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A9CDB2"/>
+      <stop offset="1" stop-color="#235347"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .character { transform-box: fill-box; transform-origin: center; animation: bob 1.8s ease-in-out infinite; }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 6.2s ease-in-out infinite; }
+    .left-arm { transform-box: view-box; transform-origin: 105px 258px; animation: wave 1s ease-in-out infinite alternate; }
+    .right-arm { transform-box: view-box; transform-origin: 295px 258px; animation: sway 1.1s ease-in-out infinite alternate; }
+    .left-foot { transform-box: view-box; transform-origin: 158px 356px; animation: step-left .58s ease-in-out infinite alternate; }
+    .right-foot { transform-box: view-box; transform-origin: 242px 356px; animation: step-right .58s ease-in-out infinite alternate; }
+    .sprout { transform-box: view-box; transform-origin: 200px 100px; animation: sway 2.4s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+    @keyframes wave { from { transform: rotate(-5deg); } to { transform: rotate(12deg); } }
+    @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+    @keyframes step-left { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+    @keyframes step-right { from { transform: rotate(5deg); } to { transform: rotate(-4deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .character, .eye, .left-arm, .right-arm, .left-foot, .right-foot, .sprout { animation: none !important; }
+    }
+  </style>
+
+  <ellipse cx="200" cy="413" rx="76" ry="9" fill="#051F20" opacity=".12"/>
+  <g class="left-foot">
+    <path d="M137 332c4 16 6 31 8 43 1 9 8 14 19 14 13 0 21-7 22-18l2-30Z" fill="#235347"/>
+    <path d="M147 380c5 3 12 3 18 1" fill="none" stroke="#DAF1DE" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g class="right-foot">
+    <path d="M263 332c-4 16-6 31-8 43-1 9-8 14-19 14-13 0-21-7-22-18l-2-30Z" fill="#235347"/>
+    <path d="M253 380c-5 3-12 3-18 1" fill="none" stroke="#DAF1DE" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g class="character">
+    <g class="left-arm">
+      <path d="M108 222c-22-11-43-4-49 14-7 21 9 44 31 49 15 3 27-4 34-18Z" fill="url(#body)"/>
+    </g>
+    <g class="right-arm">
+      <path d="M292 222c22-11 43-4 49 14 7 21-9 44-31 49-15 3-27-4-34-18Z" fill="url(#body)"/>
+    </g>
+
+    <path d="M200 128c-53 0-92 10-110 39-22 35-27 100-13 145 13 41 47 60 123 61 76-1 110-20 123-61 14-45 9-110-13-145-18-29-57-39-110-39Z" fill="url(#body)"/>
+
+    <g class="petals">
+      <path d="M190 145c-34 5-80 14-117-3-24-11-30-34-13-52 23-25 64-11 98 9 18 11 31 25 43 41Z" fill="url(#petal-deep)"/>
+      <path d="M194 141c-28-24-47-57-30-83 16-24 43-21 56 3 13 24 6 53-10 83Z" fill="url(#petal)"/>
+      <path d="M203 141c20-29 48-57 77-51 28 6 35 31 16 51-19 20-54 25-92 14Z" fill="url(#petal-deep)"/>
+      <path d="M205 145c37-18 79-27 110-9 24 14 24 38 1 51-27 15-70 2-111-25Z" fill="url(#petal)"/>
+      <path d="M58 132c46 7 90-7 142-5 52-2 96 12 142 5-4 24-23 42-49 47-34 7-64-11-93-11s-59 18-93 11c-26-5-45-23-49-47Z" fill="url(#body)"/>
+      <path d="M90 128c27 11 50 13 76 8m40-58c8 21 7 37-1 58m42-10c-16 8-31 11-45 12m96 6c-25-3-48-1-68 5" fill="none" stroke="#DAF1DE" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    </g>
+
+    <g class="sprout">
+      <path d="M199 90c2-20 0-36-8-51" fill="none" stroke="#235347" stroke-width="9" stroke-linecap="round"/>
+      <path d="M194 58c-22-4-34-19-33-36 19-1 33 8 40 27m4 8c8-20 24-29 43-25-5 18-18 29-39 31" fill="#235347"/>
+      <path d="M170 29c9 1 17 7 23 16m35 8c7-8 15-12 24-13" fill="none" stroke="#8EB69B" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <ellipse cx="165" cy="219" rx="8" ry="11" fill="#051F20"/>
+    <ellipse cx="235" cy="219" rx="8" ry="11" fill="#051F20"/>
+    <ellipse cx="167" cy="216" rx="2.3" ry="3" fill="#DAF1DE"/>
+    <ellipse cx="237" cy="216" rx="2.3" ry="3" fill="#DAF1DE"/>
+    <ellipse cx="139" cy="243" rx="13" ry="7" fill="#8EB69B" opacity=".6"/>
+    <ellipse cx="261" cy="243" rx="13" ry="7" fill="#8EB69B" opacity=".6"/>
+    <path d="M191 247c5 7 13 7 18 0" fill="none" stroke="#235347" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

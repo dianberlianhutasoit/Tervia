@@ -1,7 +1,7 @@
 :root {
   --role-sidebar-width: 238px;
-  --role-sidebar-background: linear-gradient(180deg, #246d96 0%, #12364f 100%);
-  --role-sidebar-foreground: #eaf4fa;
+  --role-sidebar-background: var(--color-forest-900);
+  --role-sidebar-foreground: #edf6ee;
   --role-sidebar-padding: 20px 14px;
   --role-menu-spacing: 5px;
   --role-menu-padding: 10px;
@@ -34,9 +34,9 @@
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #2fa0c6, #1c4e75);
+  background: var(--color-forest-700);
   color: #fff;
-  box-shadow: 0 0 18px #2fa0c655;
+  box-shadow: none;
 }
 
 .admin-logo strong,
@@ -88,7 +88,7 @@
 .admin-nav button span {
   width: 18px;
   flex: none;
-  color: #2fa0c6;
+  color: var(--color-sage);
   text-align: center;
   font-size: 15px;
 }
@@ -103,7 +103,7 @@
 
 .admin-nav button.is-active,
 .proctor-nav button.is-active {
-  box-shadow: inset 3px 0 #2fa0c6;
+  box-shadow: inset 3px 0 var(--color-sage);
 }
 
 .admin-nav-label {

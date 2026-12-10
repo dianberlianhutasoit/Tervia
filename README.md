@@ -24,6 +24,7 @@ Jalankan server lokal dengan `npm start` bila Node.js tersedia, lalu buka `http:
 
 ## Flow yang tersedia
 
+- Halaman publik di `/` memperkenalkan alur dan fitur Tervia; tombol Masuk membuka flow autentikasi yang sama di `pages/login/`.
 - Login satu pintu menentukan role berdasarkan ID. Peserta mengonfirmasi identitas; admin/pengawas memakai email dan kata sandi.
 - Admin memiliki menu Dashboard, Ujian, Sesi Ujian, Peserta, Pengawas, dan Penugasan. Data tersimpan lokal untuk prototype.
 - Dashboard Pengawas membaca hanya sesi yang ditugaskan melalui `proctorAssignments`, lalu menampilkan katalog peserta, indikator, tindakan human review, dan riwayat pemeriksaan.
