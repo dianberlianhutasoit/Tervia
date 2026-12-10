@@ -1887,8 +1887,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: min(92vh, 720px);
-  height: min(92svh, 720px);
+  height: 100vh;
+  height: 100svh;
   min-height: 580px;
   padding: 72px var(--page-gutter) 24px;
   background: linear-gradient(112deg, #051f20 4%, #0b2b26 58%, #163832 100%);
@@ -1901,8 +1901,9 @@
 }
 
 .landing-intro {
-  padding-top: 68px;
+  padding-top: 84px;
   padding-bottom: 72px;
+  background: linear-gradient(to bottom, #0b2b26 0, #f8fbf8 80px);
 }
 
 .landing-features {
@@ -1984,14 +1985,14 @@
 @media (max-width: 760px) {
   .landing-hero {
     height: auto;
-    min-height: 0;
+    min-height: 100svh;
     grid-template-rows: auto minmax(220px, auto);
     gap: 12px;
     padding: 84px 20px 20px;
   }
 
   .landing-intro {
-    padding-top: 42px;
+    padding-top: 52px;
     padding-bottom: 46px;
   }
 
