@@ -1,43 +1,121 @@
-# Tervia Prototype
+<div align="center">
+  <img src="assets/img/tervia-mascot.svg" alt="Tervia mascot" width="120" />
 
-Prototype multi-role untuk menyiapkan monitoring ujian eksternal. Tervia bukan penyedia soal atau platform pengerjaan ujian: Admin mengelola sesi dan Link Ujian, lalu peserta membuka platform institusi/LMS/CBT yang sudah digunakan. Tervia mempertahankan halaman monitoring, menyusun event timeline, dan membantu Human Review.
+  <h1>Tervia</h1>
 
-## Menjalankan
+  <p><strong>Ujian terjaga, celah terarah.</strong></p>
+  <p>A browser-based monitoring layer for online examinations.</p>
 
-Jalankan server lokal dengan `npm start` bila Node.js tersedia, lalu buka `http://localhost:8000`. Akses kamera dan mikrofon memerlukan izin browser dan secure context (`localhost` atau HTTPS).
+  <p>HTML · CSS · JavaScript · Node.js · WebRTC</p>
+</div>
 
-## Akun demo
+## Overview
 
-| Role | ID | Email | Kata sandi |
-|---|---|---|---|
-| Peserta | `PST-001` | — | — |
-| Pengawas | `PGW-001` | `pengawas@tervia.demo` | `demo123` |
+Tervia is a multi-role web prototype designed to complement existing Learning Management Systems (LMS) and Computer-Based Testing (CBT) platforms. Instead of replacing the examination platform, Tervia helps administrators prepare sessions, participants complete device checks, and proctors monitor activity and review incidents.
+
+The prototype keeps examination delivery separate from monitoring and leaves decisions about violations to human reviewers.
+
+## Key features
+
+| Feature | Description |
+| --- | --- |
+| Exam administration | Manage exams, sessions, participants, proctors, external exam links, and assignments. |
+| Participant preparation | Confirm identity, check camera and microphone status, and request full-screen sharing before opening the external exam. |
+| Live monitoring | View camera and screen streams for the supported live demo participant using WebRTC. |
+| Activity timeline | Track device status, connection changes, and other monitoring events. |
+| Smart Incident Triage | Group related real monitoring indications within a two-minute window to provide context for review. |
+| Human Review | Allow proctors to mark indications as safe or record a violation, with review history and recap. |
+
+## How it works
+
+1. **Admin** creates an exam session, configures the external exam URL, and assigns participants and proctors.
+2. **Participant** signs in, confirms identity, checks devices, and shares the entire screen. When the session is active, the participant opens the external exam platform in a new tab.
+3. **Proctor** monitors assigned sessions, views participant activity, and reviews indications. Final decisions remain with the proctor.
+
+The external CBT demo is included for demonstration purposes; Tervia itself is not an examination delivery platform.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Admin browser] --> L[Local prototype data]
+    P[Participant browser] --> C[External CBT / LMS]
+    P --> S[Node.js signaling and event relay]
+    S --> R[Proctor browser]
+    P -->|WebRTC camera and screen| R
+    R --> H[Incident triage and human review]
+```
+
+- **Frontend:** HTML, CSS, and vanilla JavaScript.
+- **Server:** Node.js for static serving, signaling, presence, and monitoring event relay.
+- **Media:** WebRTC with STUN; no TURN infrastructure is implemented.
+- **Storage:** Browser localStorage for prototype data and in-memory server state for live signaling and relayed events. No persistent server database is used.
+
+## Getting started
+
+**Prerequisite:** Node.js and Git.
+
+```bash
+git clone https://github.com/dianberlianhutasoit/Tervia.git
+cd Tervia
+npm start
+```
+
+Open [http://localhost:8000](http://localhost:8000). Camera, microphone, and screen-sharing access require browser permission and a secure context (localhost or HTTPS).
+
+### Demo accounts
+
+These are seeded prototype accounts, not production credentials.
+
+| Role | User ID | Email | Demo password |
+| --- | --- | --- | --- |
 | Admin | `ADM-001` | `admin@tervia.demo` | `demo123` |
+| Proctor | `PGW-001` | `pengawas@tervia.demo` | `demo123` |
+| Participant | `PST-001` | — | — |
 
-## Struktur data prototype
+Start by entering the user ID. Staff authenticate using email and password; participants confirm their identity. Adjust the demo session schedule through the admin portal if needed, since entry is restricted to the configured session time in WIB.
 
-- `assets/js/admin-store.js` menyimpan master `users` (akun admin/pengawas), `participants`, `exams`, `examSessions`, dan `proctorAssignments` di localStorage dengan key `ujiguard_admin_master_v1`.
-- `assets/js/store.js` menyimpan state runtime `participantSessions` di store prototype terpisah, bersama data station/event lama. Runtime sesi tidak dicampur ke master admin.
-- `assets/js/demo-users.js` membentuk data lookup login peserta dan staff dari master admin, termasuk nama ujian dan waktu sesi hasil relasi.
-- `examSessions[].examUrl` menyimpan Link Ujian eksternal. Sesi Daring memerlukan URL HTTP(S); Tervia membuka URL itu di tab baru setelah peserta memulai monitoring.
-- `assets/js/auth.js` menjalankan lookup ID, konfirmasi identitas peserta, dan login staff.
+### Live demo and simulated data
 
-## Flow yang tersedia
+- **PST-001 / Station A-01:** supports live camera and screen streams while the session and demo signaling server are active. The proctor opens the stream from the selected participant detail.
+- **PST-003 and other simulated stations:** demonstration data is explicitly labeled. Simulated face-related indications do not come from camera analysis or AI.
+- When a session ends, media tracks stop and the participant is directed to the completion page. Early exit requires confirmation.
 
-- Halaman publik di `/` memperkenalkan alur dan fitur Tervia; tombol Masuk membuka flow autentikasi yang sama di `pages/login/`.
-- Login satu pintu menentukan role berdasarkan ID. Peserta mengonfirmasi identitas; admin/pengawas memakai email dan kata sandi.
-- Admin memiliki menu Dashboard, Ujian, Sesi Ujian, Peserta, Pengawas, dan Penugasan. Data tersimpan lokal untuk prototype.
-- Dashboard Pengawas membaca hanya sesi yang ditugaskan melalui `proctorAssignments`, lalu menampilkan katalog peserta, indikator, tindakan human review, dan riwayat pemeriksaan.
-- Skenario indikator PST-003 / Dewi Anggraini diberi label Data Simulasi dan tidak berasal dari AI atau kamera.
-- Hanya PST-001 / Station Demo A-01 yang dapat menyiarkan video peserta melalui WebRTC saat sesi aktif dan signaling server demo berjalan. Peserta/station simulasi tidak memiliki live camera. Pengawas tidak memakai kameranya sendiri.
-- Peserta hanya dapat masuk jika `waktu mulai <= waktu sekarang < waktu selesai`. Sebelum sesi mulai, pemeriksaan perangkat tersedia, tombol masuk disabled, dan countdown menuju mulai ditampilkan. Waktu sesi disimpan sebagai tanggal serta jam WIB. Saat waktu akhir tercapai, store menandai sesi `SELESAI`, menyimpan `leftAt`/`endedAt`, menghentikan media tracks, lalu membuka halaman Ujian Selesai.
-- Setelah pemeriksaan kamera/mikrofon, peserta meminta screen sharing lewat `getDisplayMedia()`. Browser tetap menentukan pilihan sumber; Tervia menerima sesi hanya jika browser melaporkan `displaySurface: "monitor"`, lalu menampilkan status "Layar penuh aktif". Pilihan browser/window ditolak. Laporan ini tidak memastikan jumlah monitor fisik atau mengunci sistem operasi.
-- Event monitoring peserta PST-001 dapat direlay lintas perangkat oleh endpoint demo `/monitoring-events`; data event hanya berada di memori server dan hilang saat server restart. Visibility/focus dicatat sebagai aktivitas informasional, bukan pelanggaran.
-- Screen sharing berhenti, kamera berhenti, dan koneksi jaringan terputus menghasilkan indikasi untuk Human Review. Beberapa indikasi nyata dalam 2 menit ditampilkan sebagai bundle; bundle bukan bukti atau skor kecurangan. Keputusan Aman/Pelanggaran tetap oleh Pengawas.
-- Keluar sebelum waktu akhir meminta konfirmasi, menghentikan media, dan menandai `Keluar Sebelum Selesai` dengan `leftAt`.
+## Project structure
 
-## Catatan prototype
+```text
+Tervia/
+├── assets/
+│   ├── css/          # Shared styling
+│   ├── fonts/        # Local fonts
+│   ├── img/          # Brand and image assets
+│   └── js/           # Stores, authentication and monitoring logic
+├── pages/
+│   ├── admin/       # Administration
+│   ├── login/       # Role-based entry
+│   ├── participant/ # Participant session flow
+│   ├── proctor/     # Monitoring and review
+│   └── student/     # Legacy participant routes and CBT demo
+├── server.js         # Demo server and event relay
+└── package.json
+```
 
-Kamera dan status mikrofon dipantau selama halaman sesi Tervia aktif. Mikrofon hanya dicek status/track-nya; audio tidak dikirim atau dianalisis. Pada PST-001, layar dan kamera dikirim via WebRTC tanpa rekaman; Pengawas membuka stream hanya pada Detail Peserta yang dipilih. Peserta simulasi memakai pratinjau berlabel Data Simulasi. Browser yang melaporkan `displaySurface: "monitor"` tidak membuktikan jumlah monitor fisik dan tidak mengunci sistem operasi. Tervia tidak membaca browser history, URL tab lain, atau memblokir browser lain. Secure exam browser/SEB integration dan monitoring agent belum diimplementasikan. Signaling, presence, dan relay event berjalan di memori server demo dengan STUN tanpa TURN. Runtime store serta master/assignment Admin masih lokal per browser/origin; relay event lintas perangkat hanya tersedia saat server demo aktif.
+## Privacy and prototype limitations
 
-Flow peserta lama di `pages/student/` tetap disimpan sebagai referensi; URL station lamanya mengarah ke login agar akses kamera mengikuti sesi peserta dan batas waktu yang berlaku. URL halaman Pengawas lama mengarah ke dashboard yang membatasi sesi berdasarkan assignment. `assets/js/webrtc.js` dan signaling `server.js` dipakai hanya untuk live video PST-001 / A-01. Data station/event lama tetap disimpan di store untuk mendukung skenario demo.
+Tervia is a functional prototype, not a production-ready secure examination browser.
+
+- Camera and screen media are streamed without server-side recording. Microphone status is checked, but audio is neither transmitted nor analyzed.
+- Full-screen sharing is accepted when the browser reports `displaySurface: "monitor"`. This does not prove the number of physical monitors or lock the operating system.
+- Browser focus and visibility changes are informational. Camera or screen sharing interruption and connection loss can create indications for human review.
+- Incident grouping is not a cheating score or proof of misconduct. There is no automatic cheating determination or punishment.
+- Tervia does not read browser history or other tab URLs, block other browsers, or implement OS lockdown.
+- Master data and assignments are local to each browser/origin. Relayed monitoring events are held in server memory and disappear on restart.
+- The live media implementation is limited to the supported demo participant; other stations use labeled simulated previews.
+
+## Future development
+
+Potential next steps include persistent institutional data storage, stronger authentication and authorization, scalable real-time infrastructure including TURN, institutional LMS/CBT integration, and evaluation of secure exam browser integration. These are development directions, not implemented features.
+
+---
+
+Developed as a Smart Education hackathon prototype for IT COMP 2026.
